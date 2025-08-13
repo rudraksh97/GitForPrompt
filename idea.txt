@@ -1,0 +1,27 @@
+The idea is to build a VSCode/Cursor extension/plugin
+
+It automatically keeps track of your project’s evolving state after every AI prompt or edit.
+
+Whenever you send a prompt to Cursor’s AI (or the AI modifies files), the extension:
+    Captures the current state of all relevant project files (or just changed files).
+    Stores these states so you can restore or diff them later.
+    Works seamlessly without needing to manually commit to git each time.
+
+It should only store everything after last commit present in the local repo.
+
+There should be a UI for this extension which is like
+
+                AI Changes after last commit
+
+        State before prompt   Prompt       State After prompt      files changed
+        some clickable         xyz         some clickable          file1.txt
+        prompt hash (like                  prompt hash (like       file2.txt
+        commit hash)                       commit hash)            we can click on file to open comparison
+        we can right click                 we can right click      we can right click on restore.
+        to restore this state              to restore hash
+
+Flow:
+When a user hits a prompt, a state with a hash should be created with the prompt.
+when it is completed, then a state with a hash should again be created.
+
+Use inspiration from exusting git versioning for this, to make it feel familiar for developers.

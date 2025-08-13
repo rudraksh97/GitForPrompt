@@ -1,0 +1,115 @@
+{
+  "name": "git-for-prompt",
+  "displayName": "Git for Prompt",
+  "description": "Automatically tracks project state after every AI prompt or edit",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:gitForPrompt.showHistory",
+    "onCommand:gitForPrompt.restoreState",
+    "onCommand:gitForPrompt.diffState",
+    "onCommand:gitForPrompt.diffStateFile",
+    "onCommand:gitForPrompt.diffPromptFile"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitForPrompt.showHistory",
+        "title": "Show AI Changes History"
+      },
+      {
+        "command": "gitForPrompt.restoreState",
+        "title": "Restore Project State"
+      },
+      {
+        "command": "gitForPrompt.diffState",
+        "title": "Diff Project State"
+      },
+      {
+        "command": "gitForPrompt.diffStateFile",
+        "title": "Diff File (State vs Current)"
+      },
+      {
+        "command": "gitForPrompt.diffPromptFile",
+        "title": "Diff File (Before ↔ After Prompt)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "gitForPromptHistory",
+          "name": "AI Changes History",
+          "when": "true"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitForPrompt",
+          "title": "Git for Prompt",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitForPrompt.showHistory",
+          "when": "view == gitForPromptHistory",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitForPrompt.restoreState",
+          "when": "view == gitForPromptHistory && viewItem == state",
+          "group": "inline"
+        },
+        {
+          "command": "gitForPrompt.diffState",
+          "when": "view == gitForPromptHistory && viewItem == state",
+          "group": "inline"
+        },
+        {
+          "command": "gitForPrompt.diffStateFile",
+          "when": "view == gitForPromptHistory && viewItem == state-file",
+          "group": "inline"
+        },
+        {
+          "command": "gitForPrompt.diffPromptFile",
+          "when": "view == gitForPromptHistory && viewItem == prompt-delta-file",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "simple-git": "^3.20.0"
+  }
+}
