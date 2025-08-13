@@ -10,6 +10,8 @@
     "Other"
   ],
   "activationEvents": [
+    "onStartupFinished",
+    "onView:gitForPromptHistory",
     "onCommand:gitForPrompt.showHistory",
     "onCommand:gitForPrompt.restoreState",
     "onCommand:gitForPrompt.diffState",
@@ -19,29 +21,14 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      {
-        "command": "gitForPrompt.showHistory",
-        "title": "Show AI Changes History"
-      },
-      {
-        "command": "gitForPrompt.restoreState",
-        "title": "Restore Project State"
-      },
-      {
-        "command": "gitForPrompt.diffState",
-        "title": "Diff Project State"
-      },
-      {
-        "command": "gitForPrompt.diffStateFile",
-        "title": "Diff File (State vs Current)"
-      },
-      {
-        "command": "gitForPrompt.diffPromptFile",
-        "title": "Diff File (Before ↔ After Prompt)"
-      }
+      { "command": "gitForPrompt.showHistory", "title": "Show AI Changes History" },
+      { "command": "gitForPrompt.restoreState", "title": "Restore Project State" },
+      { "command": "gitForPrompt.diffState", "title": "Diff Project State" },
+      { "command": "gitForPrompt.diffStateFile", "title": "Diff File (State vs Current)" },
+      { "command": "gitForPrompt.diffPromptFile", "title": "Diff File (Before ↔ After Prompt)" }
     ],
     "views": {
-      "explorer": [
+      "gitForPrompt": [
         {
           "id": "gitForPromptHistory",
           "name": "AI Changes History",
