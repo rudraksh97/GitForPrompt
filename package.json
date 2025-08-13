@@ -16,7 +16,9 @@
     "onCommand:gitForPrompt.restoreState",
     "onCommand:gitForPrompt.diffState",
     "onCommand:gitForPrompt.diffStateFile",
-    "onCommand:gitForPrompt.diffPromptFile"
+    "onCommand:gitForPrompt.diffPromptFile",
+    "onCommand:gitForPrompt.captureBefore",
+    "onCommand:gitForPrompt.captureAfter"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -25,7 +27,9 @@
       { "command": "gitForPrompt.restoreState", "title": "Restore Project State" },
       { "command": "gitForPrompt.diffState", "title": "Diff Project State" },
       { "command": "gitForPrompt.diffStateFile", "title": "Diff File (State vs Current)" },
-      { "command": "gitForPrompt.diffPromptFile", "title": "Diff File (Before ↔ After Prompt)" }
+      { "command": "gitForPrompt.diffPromptFile", "title": "Diff File (Before ↔ After Prompt)" },
+      { "command": "gitForPrompt.captureBefore", "title": "Git for Prompt: Capture Before Prompt" },
+      { "command": "gitForPrompt.captureAfter", "title": "Git for Prompt: Capture After Prompt" }
     ],
     "views": {
       "gitForPrompt": [
